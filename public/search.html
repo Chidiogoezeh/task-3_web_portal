@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NL Search | Insighta Labs+</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="container">
+        <div>
+            <h2>Insighta Labs+</h2>
+            <div id="nav-user">
+                <a href="dashboard.html">Dashboard</a> | 
+                <button id="logout-btn" class="btn-secondary">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="search-header">
+            <h1>Intelligence Search</h1>
+            <p>Query profiles using plain English (e.g., "young males from Nigeria")</p>
+        </header>
+
+        <section class="search-box">
+            <input type="text" id="nl-query" placeholder="Enter your query...">
+            <button id="search-btn">Analyze</button>
+        </section>
+
+        <div id="error-banner" class="error-msg"></div>
+
+        <section class="results-container">
+            <table id="results-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Gender</th>
+                        <th>Age</th>
+                        <th>Group</th>
+                        <th>Country</th>
+                    </tr>
+                </thead>
+                <tbody id="results-body">
+                    </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/search.js"></script>
+</body>
+</html>
