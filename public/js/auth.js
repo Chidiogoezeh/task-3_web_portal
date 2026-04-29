@@ -3,15 +3,19 @@
  * Handles GitHub OAuth redirection and session termination
  */
 
-const AUTH_BASE = "http://localhost:3000/auth";
-const API_BASE = 'http://localhost:3000/api';
+const isLocal = window.location.hostname === 'localhost';
+const BACKEND_URL = isLocal 
+    ? 'http://localhost:3000' 
+    : 'https://task-3backendcore-production.up.railway.app';
+
+const AUTH_BASE = `${BACKEND_URL}/auth`;
+const API_BASE = `${BACKEND_URL}/api`;
 
 export const authManager = {
-    // Check if user is authenticated by fetching profile
     async checkSession() {
         try {
-            // Note: whoami is on /auth, not /api
-            const response = await fetch(`http://localhost:3000/auth/whoami`, {
+            // Updated to use AUTH_BASE constant
+            const response = await fetch(`${AUTH_BASE}/whoami`, {
                 headers: { 'X-API-Version': '1' },
                 credentials: 'include' 
             });

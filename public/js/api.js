@@ -1,4 +1,9 @@
-const API_BASE = 'http://localhost:3000/api';
+const isLocal = window.location.hostname === 'localhost';
+const BACKEND_URL = isLocal 
+    ? 'http://localhost:3000' 
+    : 'https://task-3backendcore-production.up.railway.app';
+
+const API_BASE = `${BACKEND_URL}/api`;
 
 export const apiClient = async (endpoint, options = {}) => {
     const defaultHeaders = {

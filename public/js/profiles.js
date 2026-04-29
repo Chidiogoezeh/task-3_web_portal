@@ -47,7 +47,7 @@ const exportBtn = document.getElementById('exportCsv');
 exportBtn.addEventListener('click', async () => {
     try {
         const currentGender = document.getElementById('genderFilter').value;
-        const res = await fetch(`http://localhost:3000/api/profiles/export?format=csv&gender=${currentGender}`, {
+        const res = await fetch(`${BACKEND_URL}/api/profiles/export?format=csv&gender=${currentGender}`, {
             headers: { 'X-API-Version': '1' },
             credentials: 'include'
         });

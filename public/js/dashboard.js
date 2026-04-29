@@ -18,11 +18,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 });
 
-document.getElementById('logoutBtn')?.addEventListener('click', async () => {
-    try {
-        await fetch('http://localhost:3000/auth/logout', { method: 'POST', credentials: 'include' });
-        window.location.href = '/';
-    } catch (err) {
-        alert('Logout failed');
-    }
+document.getElementById('logoutBtn')?.addEventListener('click', () => {
+    authManager.logout(); 
 });
